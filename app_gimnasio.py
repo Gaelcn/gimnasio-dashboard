@@ -200,12 +200,13 @@ with c1:
     etiquetas = ["Sin entrenador", "Con entrenador"]
     valores = med.fillna(0).to_numpy()
     barras = ax.bar(etiquetas, valores, color=[GRIS, COLOR], width=0.55)
-    for b, v, ok in zip(barras, valores, med.notna()):
+    n_ent = f["usa_entrenador"].value_counts().reindex([0, 1]).fillna(0).astype(int)
+    for b, v, ok, n_i in zip(barras, valores, med.notna(), n_ent):
         if ok:
-            ax.text(b.get_x() + b.get_width() / 2, v + 0.3, f"{v:.1f} %",
-                    ha="center", fontsize=11)
+            ax.text(b.get_x() + b.get_width() / 2, v + 0.3, f"{v:.1f} %\n(n = {n_i})",
+                    ha="center", fontsize=10)
     ax.set_ylabel("Mejora mediana (%)")
-    ax.set_ylim(0, max(valores.max() * 1.25, 1))
+    ax.set_ylim(0, max(valores.max() * 1.35, 1))
     if med.notna().all():
         ax.set_title(f"Con entrenador la mejora es {med[1] - med[0]:+.1f} puntos mayor",
                      loc="left", fontsize=11)
